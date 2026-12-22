@@ -1,68 +1,83 @@
-/* Sylphira Music · Liquid Glass optical layer matching liquidglass.onemorethink.dev
-   Exact optical values from bilalgursen/liquid-glass (MIT):
-   - Light card: white 85%, blur(3px) saturate(1.5), dual soft shadow
-   - Dark card: rgb(40 40 40 / 62%), 0.95px inner white rim (45%), 0.1px outer outline
-   - Clear buttons: pill glass with spring press (0.96 over 150ms cubic-bezier(.23,1,.32,1))
-   - Real WebGL2 SDF refraction lenses rendered into .lg-lens-canvas by js/liquid-glass.js */
+/* Sylphira Music · Liquid Glass optical layer v3
+   High-clarity curved glass optics aligned with bilalgursen/liquid-glass (MIT).
+   Paired with real WebGL2 SDF refraction + chromatic dispersion in js/liquid-glass.js. */
 
 :root {
     --lg-ease: cubic-bezier(0.23, 1, 0.32, 1);
     --lg-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
 
-    /* Exact liquidglass.onemorethink.dev card & button tokens (light) */
-    --lg-card-bg: rgb(255 255 255 / 80%);
-    --lg-card-border: rgb(0 0 0 / 8%);
-    --lg-card-rim: inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 -1px 0 rgb(0 0 0 / 5%);
+    /* Crisp optical glass surfaces (light) */
+    --lg-card-bg: rgb(255 255 255 / 66%);
+    --lg-card-border: rgb(255 255 255 / 72%);
+    --lg-card-rim:
+        inset 0 1.5px 0 rgb(255 255 255 / 95%),
+        inset 0 -1px 0 rgb(20 35 28 / 8%),
+        0 0 0 0.5px rgb(20 35 28 / 12%);
     --lg-card-shadow:
-        0 16.5px 36px rgb(0 0 0 / 8%),
-        0 26.4px 55.9px rgb(0 0 0 / 8%);
-    --lg-btn-bg: rgb(255 255 255 / 62%);
-    --lg-btn-border: rgb(0 0 0 / 10%);
-    --lg-btn-hover: rgb(255 255 255 / 84%);
-    --lg-dock-bg: rgb(32 58 49 / 76%);
-    --lg-dock-border: rgb(255 255 255 / 26%);
-    --lg-dock-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 32%),
-        inset 0 -1px 0 rgb(0 0 0 / 22%),
-        0 16.5px 36px rgb(0 0 0 / 18%),
-        0 26.4px 55.9px rgb(0 0 0 / 14%);
+        0 18px 40px -14px rgb(20 38 30 / 16%),
+        0 28px 60px -24px rgb(20 38 30 / 12%);
 
-    /* Vivid optical stage so glass visibly refracts behind every card & pill */
-    --lg-orb-1: rgb(195 220 95 / 44%);
-    --lg-orb-2: rgb(115 175 195 / 44%);
-    --lg-orb-3: rgb(185 155 200 / 34%);
-    --lg-orb-4: rgb(235 165 120 / 34%);
-    --lg-rib: rgb(37 63 54 / 4.5%);
+    --lg-btn-bg: rgb(255 255 255 / 54%);
+    --lg-btn-border: rgb(255 255 255 / 70%);
+    --lg-btn-hover: rgb(255 255 255 / 78%);
+    --lg-btn-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 90%),
+        inset 0 -1px 0 rgb(20 35 28 / 8%),
+        0 0 0 0.5px rgb(20 35 28 / 10%),
+        0 6px 18px -8px rgb(20 38 30 / 20%);
+
+    --lg-dock-bg: rgb(24 48 39 / 72%);
+    --lg-dock-border: rgb(255 255 255 / 36%);
+    --lg-dock-shadow:
+        inset 0 1.5px 0 rgb(255 255 255 / 45%),
+        inset 0 -1px 0 rgb(0 0 0 / 28%),
+        0 22px 48px -16px rgb(10 24 18 / 46%),
+        0 30px 64px -26px rgb(10 24 18 / 30%);
+
+    /* Rich optical stage behind the glass so bending & blur pop immediately */
+    --lg-orb-1: rgb(188 218 72 / 56%);
+    --lg-orb-2: rgb(85 168 195 / 56%);
+    --lg-orb-3: rgb(182 142 206 / 46%);
+    --lg-orb-4: rgb(238 152 102 / 46%);
+    --lg-rib: rgb(37 63 54 / 7.5%);
 }
 
 :root[data-theme="dark"] {
-    /* Exact liquidglass.onemorethink.dev card & button tokens (dark) */
-    --lg-card-bg: rgb(40 40 40 / 62%);
-    --lg-card-border: rgb(255 255 255 / 45%);
-    --lg-card-rim: inset 0 0 0 0.95px rgb(255 255 255 / 32%), inset 0 1px 0 rgb(255 255 255 / 48%);
+    /* Crisp optical glass surfaces (dark) */
+    --lg-card-bg: rgb(36 42 40 / 54%);
+    --lg-card-border: rgb(255 255 255 / 38%);
+    --lg-card-rim:
+        inset 0 1px 0 rgb(255 255 255 / 54%),
+        inset 0 -1px 0 rgb(255 255 255 / 12%),
+        0 0 0 0.5px rgb(0 0 0 / 32%);
     --lg-card-shadow:
-        0 0 0 0.5px rgb(0 0 0 / 17%),
-        0 16.5px 36px rgb(0 0 0 / 28%),
-        0 26.4px 55.9px rgb(0 0 0 / 24%);
-    --lg-btn-bg: rgb(255 255 255 / 10%);
-    --lg-btn-border: rgb(255 255 255 / 15%);
-    --lg-btn-hover: rgb(255 255 255 / 18%);
-    --lg-dock-bg: rgb(16 28 24 / 64%);
-    --lg-dock-border: rgb(255 255 255 / 34%);
-    --lg-dock-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 36%),
-        inset 0 -1px 0 rgb(0 0 0 / 38%),
-        0 16.5px 36px rgb(0 0 0 / 42%),
-        0 26.4px 55.9px rgb(0 0 0 / 32%);
+        0 18px 42px -14px rgb(0 0 0 / 50%),
+        0 28px 64px -22px rgb(0 0 0 / 42%);
 
-    --lg-orb-1: rgb(208 223 129 / 28%);
-    --lg-orb-2: rgb(120 190 190 / 30%);
-    --lg-orb-3: rgb(175 140 200 / 24%);
-    --lg-orb-4: rgb(230 165 120 / 22%);
-    --lg-rib: rgb(255 255 255 / 4%);
+    --lg-btn-bg: rgb(255 255 255 / 12%);
+    --lg-btn-border: rgb(255 255 255 / 26%);
+    --lg-btn-hover: rgb(255 255 255 / 20%);
+    --lg-btn-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 34%),
+        inset 0 -1px 0 rgb(0 0 0 / 26%),
+        0 6px 18px -8px rgb(0 0 0 / 46%);
+
+    --lg-dock-bg: rgb(12 24 20 / 62%);
+    --lg-dock-border: rgb(255 255 255 / 42%);
+    --lg-dock-shadow:
+        inset 0 1.5px 0 rgb(255 255 255 / 48%),
+        inset 0 -1px 0 rgb(0 0 0 / 42%),
+        0 24px 52px -16px rgb(0 0 0 / 64%),
+        0 32px 68px -24px rgb(0 0 0 / 52%);
+
+    --lg-orb-1: rgb(208 223 129 / 46%);
+    --lg-orb-2: rgb(105 195 185 / 52%);
+    --lg-orb-3: rgb(175 138 208 / 40%);
+    --lg-orb-4: rgb(235 165 115 / 36%);
+    --lg-rib: rgb(255 255 255 / 8.5%);
 }
 
-/* Crisp refracting stage backdrop matching the WebGL2 ambient canvas */
+/* Vivid optical stage matching the WebGL2 backdrop texture */
 body::before {
     content: "";
     position: fixed;
@@ -71,17 +86,17 @@ body::before {
     pointer-events: none;
     background:
         repeating-linear-gradient(
-            110deg,
-            transparent 0 46px,
-            var(--lg-rib) 46px 48px
+            112deg,
+            transparent 0 34px,
+            var(--lg-rib) 34px 36px
         ),
-        radial-gradient(56vw 46vh at 14% 16%, var(--lg-orb-2), transparent 68%),
-        radial-gradient(52vw 44vh at 84% 18%, var(--lg-orb-1), transparent 70%),
-        radial-gradient(56vw 48vh at 72% 82%, var(--lg-orb-4), transparent 72%),
-        radial-gradient(50vw 44vh at 22% 84%, var(--lg-orb-3), transparent 70%);
+        radial-gradient(56vw 46vh at 12% 14%, var(--lg-orb-2), transparent 68%),
+        radial-gradient(52vw 44vh at 86% 16%, var(--lg-orb-1), transparent 70%),
+        radial-gradient(56vw 48vh at 76% 84%, var(--lg-orb-4), transparent 72%),
+        radial-gradient(52vw 46vh at 20% 86%, var(--lg-orb-3), transparent 70%);
 }
 
-/* WebGL2 lens overlay canvas injected inside each registered surface */
+/* WebGL2 lens canvas inside registered hosts */
 [data-lg-gl] {
     position: relative;
     isolation: isolate;
@@ -97,33 +112,50 @@ body::before {
     z-index: 0;
 }
 
-/* Keep interactive content crisp above the WebGL2 glass lens */
 [data-lg-gl] > :not(.lg-lens-canvas, .atlas-record, .atlas-bars) {
     position: relative;
     z-index: 1;
 }
 
-/* When WebGL2 is active, let the shader paint the exact tint + rim line */
-html[data-lg-mode="webgl2"] :is(.queue-rail, .search-form, .room-presence) {
-    background: transparent;
-    border-color: transparent;
-}
-
-html[data-lg-mode="webgl2"] :is(.player:not(.is-expanded), #home-view .now-feature) {
-    background: transparent;
-    border-color: transparent;
-}
-
-/* Exact GlassCard look (CSS fallback + blur underneath WebGL2 lens) */
-:is(
+/* When WebGL2 paints the curved lens, keep host background/border clear */
+html[data-lg-mode="webgl2"] :is(
     .queue-rail,
+    .search-form,
+    .room-presence,
+    .player:not(.is-expanded),
+    #home-view .now-feature,
+    .primary-nav [aria-current="page"]
+) {
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Outer drop shadow stays sharp even when WebGL2 paints the lens face */
+.queue-rail {
+    border-radius: 28px;
+    box-shadow: var(--lg-card-shadow);
+}
+
+.player:not(.is-expanded),
+:root[data-theme="light"] .player:not(.is-expanded),
+#home-view .now-feature {
+    border-radius: 28px;
+    box-shadow: var(--lg-dock-shadow);
+}
+
+.search-form,
+.room-presence {
+    box-shadow: var(--lg-btn-shadow);
+}
+
+/* CSS glass surfaces (for cards, panels, dialogs, and WebGL2 fallback) */
+:is(
     #home-discovery-shelves > .music-section,
     .atlas-catalog-regions > .music-section,
     .account,
     .settings-group,
     .telegram-group,
     .partner-context,
-    .search-form,
     .chat-composer,
     .chat-bubble,
     .voice-mini
@@ -132,8 +164,23 @@ html[data-lg-mode="webgl2"] :is(.player:not(.is-expanded), #home-view .now-featu
     border: 1px solid var(--lg-card-border);
     border-radius: 28px;
     box-shadow: var(--lg-card-rim), var(--lg-card-shadow);
-    backdrop-filter: blur(4px) saturate(1.5);
-    -webkit-backdrop-filter: blur(4px) saturate(1.5);
+    backdrop-filter: blur(10px) saturate(1.6);
+    -webkit-backdrop-filter: blur(10px) saturate(1.6);
+}
+
+html:not([data-lg-mode="webgl2"]) :is(.queue-rail, .search-form) {
+    background-color: var(--lg-card-bg);
+    border: 1px solid var(--lg-card-border);
+    box-shadow: var(--lg-card-rim), var(--lg-card-shadow);
+    backdrop-filter: blur(10px) saturate(1.6);
+    -webkit-backdrop-filter: blur(10px) saturate(1.6);
+}
+
+html:not([data-lg-mode="webgl2"]) :is(.player:not(.is-expanded), #home-view .now-feature) {
+    background: var(--lg-dock-bg);
+    border: 1px solid var(--lg-dock-border);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
 :is(.conversation-panel, .choice-screen, #action-dialog, .track-actions-menu) {
@@ -141,30 +188,18 @@ html[data-lg-mode="webgl2"] :is(.player:not(.is-expanded), #home-view .now-featu
     border: 1px solid var(--lg-card-border);
     border-radius: 28px;
     box-shadow: var(--lg-card-rim), var(--lg-card-shadow);
-    backdrop-filter: blur(12px) saturate(1.5);
-    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
 }
 
 .chat-message.self .chat-bubble {
-    background: color-mix(in srgb, var(--message-self) 80%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 24%, var(--lg-card-border));
+    background: color-mix(in srgb, var(--message-self) 78%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--lg-card-border));
 }
 
-/* Floating compact player dock & Home shared-room card */
-.player:not(.is-expanded),
-:root[data-theme="light"] .player:not(.is-expanded),
-#home-view .now-feature {
-    background: var(--lg-dock-bg);
-    border: 1px solid var(--lg-dock-border);
-    border-radius: 28px;
-    box-shadow: var(--lg-dock-shadow);
-    backdrop-filter: blur(8px) saturate(1.5);
-    -webkit-backdrop-filter: blur(8px) saturate(1.5);
-}
-
-/* GlassButton clear controls + exact press physics (scale 0.96 over 150ms) */
-.room-presence,
+/* Topbar & clear pill controls */
 .topbar-actions .quiet,
+.topbar-actions .avatar,
 .sidebar-bottom .button,
 .atlas-entry,
 #player.is-expanded .player-extras,
@@ -172,72 +207,86 @@ html[data-lg-mode="webgl2"] :is(.player:not(.is-expanded), #home-view .now-featu
 #player.is-expanded .lyrics-back {
     background: var(--lg-btn-bg);
     border: 1px solid var(--lg-btn-border);
-    box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 55%),
-        0 4px 14px -6px rgb(0 0 0 / 16%);
-    backdrop-filter: blur(12px) saturate(1.5);
-    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    box-shadow: var(--lg-btn-shadow);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
-:where(body.using-mouse) :is(.room-presence, .topbar-actions .quiet, .sidebar-bottom .button):hover {
+.topbar-actions .avatar {
+    background: color-mix(in srgb, var(--selection) 72%, transparent);
+}
+
+html:not([data-lg-mode="webgl2"]) .room-presence {
+    background: var(--lg-btn-bg);
+    border: 1px solid var(--lg-btn-border);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+}
+
+html:not([data-lg-mode="webgl2"]) .primary-nav [aria-current="page"] {
+    background: var(--lg-dock-bg);
+    border: 1px solid var(--lg-dock-border);
+    box-shadow: var(--lg-dock-shadow);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+}
+
+.primary-nav [aria-current="page"] {
+    box-shadow: var(--lg-dock-shadow);
+}
+
+:where(body.using-mouse) :is(.topbar-actions .quiet, .sidebar-bottom .button):hover {
     background: var(--lg-btn-hover);
 }
 
-:is(.button, .icon-button, .play-button, .primary-nav button, .atlas-territory) {
+/* Liquid spring press & hover swell */
+:is(.button, .icon-button, .play-button, .primary-nav button, .atlas-territory, .topbar-actions .avatar) {
     transition:
         color 150ms var(--lg-ease),
         background-color 150ms var(--lg-ease),
         border-color 150ms var(--lg-ease),
         box-shadow 180ms var(--lg-ease),
         opacity 150ms var(--lg-ease),
-        transform 180ms var(--lg-spring);
+        transform 220ms var(--lg-spring);
 }
 
-:is(.button, .icon-button, .play-button, .atlas-territory):not(:disabled):active {
-    transform: scale(0.96);
+:where(body.using-mouse) :is(.button, .icon-button, .play-button, .topbar-actions .avatar):hover:enabled {
+    transform: translateY(-1px) scale(1.022);
 }
 
-.primary-nav [aria-current="page"],
-.mobile-nav button[aria-current="page"],
-body.home-scrolled .mobile-nav button[aria-current="page"] {
-    background: var(--lg-dock-bg);
-    border: 1px solid var(--lg-dock-border);
-    box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 38%),
-        0 8px 22px -10px rgb(0 0 0 / 28%);
-    backdrop-filter: blur(12px) saturate(1.5);
-    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+:is(.button, .icon-button, .play-button, .atlas-territory, .topbar-actions .avatar):not(:disabled):active {
+    transform: scale(0.955);
 }
 
 .player:not(.is-expanded) .play-button,
 #player.is-expanded .play-button {
     box-shadow:
-        inset 0 1.5px 0 rgb(255 255 255 / 62%),
-        inset 0 -1.5px 0 rgb(0 0 0 / 22%),
-        0 8px 24px -8px rgb(0 0 0 / 32%);
+        inset 0 2px 0 rgb(255 255 255 / 72%),
+        inset 0 -2px 0 rgb(0 0 0 / 22%),
+        0 10px 26px -8px rgb(0 0 0 / 38%);
 }
 
-/* Territory tiles: preserve bold colors with crisp rim light */
+/* Mood territory tiles: bold color + curved liquid rim */
 .atlas-territory {
-    border: 1px solid rgb(255 255 255 / 32%);
     border-radius: 28px;
     box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 52%),
-        0 16.5px 36px rgb(0 0 0 / 8%),
-        0 26.4px 55.9px rgb(0 0 0 / 6%);
+        inset 0 1.5px 0 rgb(255 255 255 / 60%),
+        inset 0 -1px 0 rgb(20 35 28 / 12%),
+        0 18px 36px -14px rgb(0 0 0 / 16%),
+        0 26px 56px -24px rgb(0 0 0 / 12%);
 }
 
 :where(body.using-mouse) .atlas-territory:hover {
-    transform: translateY(-2px) scale(1.006);
+    transform: translateY(-3px) scale(1.008);
 }
 
 /* Expanded Now Playing optical glass atmosphere */
 #player.is-expanded {
     background:
         repeating-linear-gradient(
-            110deg,
-            transparent 0 46px,
-            var(--lg-rib) 46px 48px
+            112deg,
+            transparent 0 34px,
+            var(--lg-rib) 34px 36px
         ),
         radial-gradient(60vw 44vh at 50% 18%, var(--lg-orb-1), transparent 72%),
         radial-gradient(50vw 40vh at 18% 82%, var(--lg-orb-2), transparent 72%),
@@ -246,17 +295,17 @@ body.home-scrolled .mobile-nav button[aria-current="page"] {
 }
 
 #player.is-expanded .player-artwork {
-    border-color: rgb(255 255 255 / 72%);
+    border-color: rgb(255 255 255 / 78%);
     box-shadow:
-        0 0 0 1px rgb(0 0 0 / 8%),
-        0 26px 55px -20px rgb(0 0 0 / 32%);
+        0 0 0 1px rgb(0 0 0 / 10%),
+        0 28px 60px -22px rgb(0 0 0 / 38%);
 }
 
 :root[data-theme="dark"] #player.is-expanded .player-artwork {
-    border-color: rgb(255 255 255 / 28%);
+    border-color: rgb(255 255 255 / 34%);
     box-shadow:
-        0 0 0 1px rgb(0 0 0 / 28%),
-        0 26px 55px -20px rgb(0 0 0 / 68%);
+        0 0 0 1px rgb(0 0 0 / 36%),
+        0 28px 60px -22px rgb(0 0 0 / 74%);
 }
 
 /* Mobile frosted navigation rail */
@@ -268,19 +317,26 @@ body.home-scrolled .mobile-nav button[aria-current="page"] {
         background: var(--lg-card-bg);
         border: 1px solid var(--lg-card-border);
         box-shadow: var(--lg-card-rim), var(--lg-card-shadow);
-        backdrop-filter: blur(12px) saturate(1.5);
-        -webkit-backdrop-filter: blur(12px) saturate(1.5);
+        backdrop-filter: blur(14px) saturate(1.6);
+        -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    }
+
+    .mobile-nav button[aria-current="page"],
+    body.home-scrolled .mobile-nav button[aria-current="page"] {
+        background: var(--lg-dock-bg);
+        border: 1px solid var(--lg-dock-border);
+        box-shadow: var(--lg-dock-shadow);
     }
 }
 
 /* Accessibility fallbacks */
 @media (prefers-reduced-motion: reduce) {
-    :is(.button, .icon-button, .play-button, .primary-nav button, .atlas-territory) {
+    :is(.button, .icon-button, .play-button, .primary-nav button, .atlas-territory, .topbar-actions .avatar) {
         transition: none;
     }
 
-    :is(.button, .icon-button, .play-button, .atlas-territory):not(:disabled):active,
-    :where(body.using-mouse) .atlas-territory:hover {
+    :is(.button, .icon-button, .play-button, .atlas-territory, .topbar-actions .avatar):not(:disabled):active,
+    :where(body.using-mouse) :is(.button, .icon-button, .play-button, .atlas-territory, .topbar-actions .avatar):hover:enabled {
         transform: none;
     }
 
@@ -314,14 +370,15 @@ body.home-scrolled .mobile-nav button[aria-current="page"] {
         .room-presence,
         .mobile-nav-rail
     ) {
-        background: var(--surface);
+        background: var(--surface) !important;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }
 
     .player:not(.is-expanded),
-    #home-view .now-feature {
-        background: var(--atlas-dock);
+    #home-view .now-feature,
+    .primary-nav [aria-current="page"] {
+        background: var(--atlas-dock) !important;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }
@@ -334,8 +391,8 @@ body.home-scrolled .mobile-nav button[aria-current="page"] {
     }
 
     :is(.queue-rail, .player:not(.is-expanded), #home-view .now-feature, .room-presence, .search-form, .conversation-panel, .choice-screen, #action-dialog) {
-        background: Canvas;
-        border: 1px solid ButtonBorder;
+        background: Canvas !important;
+        border: 1px solid ButtonBorder !important;
         box-shadow: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
