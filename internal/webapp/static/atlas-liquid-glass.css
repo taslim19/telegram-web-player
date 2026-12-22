@@ -1,0 +1,439 @@
+/* Sylphira Music · Liquid Glass optical layer for the Room player UI.
+   Inspired by liquidglass.onemorethink.dev: frosted translucent surfaces,
+   specular rim highlights, pointer-reactive sheen, and spring press physics
+   layered cleanly on top of the Atlas light/dark palette with no build step. */
+
+:root {
+    --lg-blur: 18px;
+    --lg-blur-heavy: 26px;
+    --lg-sat: 1.45;
+    --lg-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+    --lg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Light sage liquid glass optics */
+    --lg-surface: rgb(247 250 245 / 62%);
+    --lg-surface-strong: rgb(250 252 248 / 78%);
+    --lg-control: rgb(224 234 224 / 62%);
+    --lg-control-hover: rgb(212 226 212 / 78%);
+    --lg-dock: rgb(32 58 49 / 84%);
+    --lg-dock-edge: rgb(226 244 220 / 24%);
+    --lg-edge-top: rgb(255 255 255 / 78%);
+    --lg-edge-side: rgb(255 255 255 / 40%);
+    --lg-edge-bottom: rgb(37 63 54 / 10%);
+    --lg-border: rgb(37 63 54 / 10%);
+    --lg-sheen: rgb(255 255 255 / 42%);
+    --lg-sheen-dock: rgb(208 223 129 / 20%);
+    --lg-shadow-glass:
+        inset 0 1px 0 var(--lg-edge-top),
+        inset 0 -1px 0 var(--lg-edge-bottom),
+        0 10px 30px -18px rgb(21 43 34 / 22%);
+    --lg-shadow-control:
+        inset 0 1px 0 rgb(255 255 255 / 68%),
+        inset 0 -1px 0 rgb(37 63 54 / 8%),
+        0 4px 12px -6px rgb(21 43 34 / 18%);
+    --lg-shadow-dock:
+        inset 0 1px 0 var(--lg-dock-edge),
+        inset 0 -1px 0 rgb(0 0 0 / 28%),
+        0 18px 42px -18px rgb(16 34 27 / 48%);
+    --lg-shadow-lens:
+        inset 0 1.5px 0 rgb(255 255 255 / 55%),
+        inset 0 -1.5px 0 rgb(37 63 54 / 22%),
+        0 8px 22px -10px rgb(37 63 54 / 42%);
+    --lg-orb-1: rgb(208 223 129 / 34%);
+    --lg-orb-2: rgb(185 205 209 / 40%);
+    --lg-orb-3: rgb(199 181 201 / 28%);
+    --lg-orb-4: rgb(233 175 136 / 26%);
+}
+
+:root[data-theme="dark"] {
+    --lg-surface: rgb(28 53 43 / 62%);
+    --lg-surface-strong: rgb(26 50 40 / 80%);
+    --lg-control: rgb(46 77 62 / 58%);
+    --lg-control-hover: rgb(58 94 76 / 74%);
+    --lg-dock: rgb(12 29 22 / 78%);
+    --lg-dock-edge: rgb(208 223 129 / 22%);
+    --lg-edge-top: rgb(225 245 225 / 16%);
+    --lg-edge-side: rgb(225 245 225 / 8%);
+    --lg-edge-bottom: rgb(0 0 0 / 28%);
+    --lg-border: rgb(208 223 129 / 12%);
+    --lg-sheen: rgb(208 223 129 / 14%);
+    --lg-sheen-dock: rgb(208 223 129 / 18%);
+    --lg-shadow-glass:
+        inset 0 1px 0 var(--lg-edge-top),
+        inset 0 -1px 0 var(--lg-edge-bottom),
+        0 14px 36px -18px rgb(0 0 0 / 52%);
+    --lg-shadow-control:
+        inset 0 1px 0 rgb(225 245 225 / 14%),
+        inset 0 -1px 0 rgb(0 0 0 / 26%),
+        0 6px 16px -8px rgb(0 0 0 / 45%);
+    --lg-shadow-dock:
+        inset 0 1px 0 var(--lg-dock-edge),
+        inset 0 -1px 0 rgb(0 0 0 / 42%),
+        0 20px 46px -18px rgb(0 0 0 / 68%);
+    --lg-shadow-lens:
+        inset 0 1.5px 0 rgb(255 255 255 / 48%),
+        inset 0 -1.5px 0 rgb(20 40 30 / 32%),
+        0 8px 24px -10px rgb(0 0 0 / 55%);
+    --lg-orb-1: rgb(208 223 129 / 14%);
+    --lg-orb-2: rgb(92 145 154 / 18%);
+    --lg-orb-3: rgb(146 112 154 / 16%);
+    --lg-orb-4: rgb(186 128 88 / 14%);
+}
+
+/* Soft ambient color field behind the shell so frosted surfaces genuinely refract. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(520px 420px at 8% 12%, var(--lg-orb-2), transparent 68%),
+        radial-gradient(480px 400px at 88% 14%, var(--lg-orb-1), transparent 70%),
+        radial-gradient(520px 440px at 78% 82%, var(--lg-orb-4), transparent 72%),
+        radial-gradient(460px 380px at 18% 86%, var(--lg-orb-3), transparent 70%);
+}
+
+/* Hold: frosted liquid-glass cards, rails, dialogs, and panels. */
+:is(
+    .queue-rail,
+    #home-discovery-shelves > .music-section,
+    .atlas-catalog-regions > .music-section,
+    .account,
+    .settings-group,
+    .telegram-group,
+    .partner-context,
+    .search-form,
+    .chat-composer,
+    .chat-bubble,
+    .voice-mini
+) {
+    background-color: var(--lg-surface);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-glass);
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+:is(
+    .conversation-panel,
+    .choice-screen,
+    #action-dialog,
+    .track-actions-menu
+) {
+    background: var(--lg-surface-strong);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-glass), var(--shadow);
+    backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+}
+
+.chat-message.self .chat-bubble {
+    background: color-mix(in srgb, var(--message-self) 78%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.search-form:focus-within,
+.chat-composer:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--lg-edge-top));
+    box-shadow:
+        var(--lg-shadow-glass),
+        0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Interactive territory cards: crisp specular rim + pointer-reactive light sheen. */
+.atlas-territory {
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 42%),
+        inset 0 -1px 0 rgb(20 35 28 / 12%),
+        0 10px 26px -18px rgb(21 43 34 / 30%);
+    transition: transform 240ms var(--lg-spring), filter 200ms var(--lg-ease), box-shadow 220ms var(--lg-ease);
+}
+
+:where(body.using-mouse) .atlas-territory:hover {
+    transform: translateY(-3px) scale(1.008);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 58%),
+        inset 0 -1px 0 rgb(20 35 28 / 14%),
+        0 18px 34px -20px rgb(21 43 34 / 38%);
+}
+
+.atlas-territory:active {
+    transform: scale(0.985);
+}
+
+.atlas-entry {
+    backdrop-filter: blur(12px) saturate(1.3);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+
+/* Shared room hero card on Home. */
+#home-view .now-feature {
+    background: var(--lg-dock);
+    border: 1px solid var(--lg-dock-edge);
+    box-shadow: var(--lg-shadow-dock);
+    backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+}
+
+.atlas-room-label {
+    border: 1px solid rgb(255 255 255 / 12%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Presence pill and Press/Travel navigation lenses. */
+.room-presence {
+    background: var(--lg-control);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-shadow-control);
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+.primary-nav button {
+    transition:
+        background 200ms var(--lg-ease),
+        color 180ms var(--lg-ease),
+        box-shadow 220ms var(--lg-ease),
+        transform 220ms var(--lg-spring);
+}
+
+.primary-nav [aria-current="page"],
+.mobile-nav button[aria-current="page"],
+body.home-scrolled .mobile-nav button[aria-current="page"] {
+    background: var(--lg-dock);
+    box-shadow: var(--lg-shadow-lens);
+    backdrop-filter: blur(14px) saturate(1.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+}
+
+/* Press: subtle spring swell on interactive controls. */
+:is(.button, .icon-button, .play-button, .topbar-actions .avatar) {
+    transition:
+        background 180ms var(--lg-ease),
+        box-shadow 200ms var(--lg-ease),
+        transform 240ms var(--lg-spring),
+        filter 180ms var(--lg-ease);
+}
+
+:is(.button.primary, .play-button, #chat-send:not(:disabled)) {
+    box-shadow: var(--lg-shadow-lens);
+}
+
+:where(body.using-mouse) :is(.button, .icon-button, .play-button):hover:enabled {
+    transform: translateY(-1px) scale(1.015);
+}
+
+:is(.button, .icon-button, .play-button):active:enabled {
+    transform: translateY(0.5px) scale(0.96);
+}
+
+/* Floating compact player dock: signature liquid glass bar. */
+.player:not(.is-expanded),
+:root[data-theme="light"] .player:not(.is-expanded) {
+    background: var(--lg-dock);
+    border: 1px solid var(--lg-dock-edge);
+    box-shadow: var(--lg-shadow-dock);
+    backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur-heavy)) saturate(var(--lg-sat));
+}
+
+.player:not(.is-expanded) .play-button {
+    box-shadow:
+        inset 0 1.5px 0 rgb(255 255 255 / 62%),
+        inset 0 -1.5px 0 rgb(37 63 54 / 22%),
+        0 6px 18px -6px rgb(208 223 129 / 45%);
+}
+
+/* Expanded Now Playing: translucent glass lenses and artwork halo. */
+#player.is-expanded {
+    background:
+        radial-gradient(560px 420px at 50% 18%, var(--lg-orb-1), transparent 72%),
+        radial-gradient(480px 380px at 18% 82%, var(--lg-orb-2), transparent 72%),
+        radial-gradient(460px 380px at 84% 78%, var(--lg-orb-4), transparent 72%),
+        var(--canvas);
+}
+
+#player.is-expanded .player-artwork {
+    border-color: rgb(255 255 255 / 58%);
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 35%),
+        0 24px 48px -26px rgb(21 43 34 / 48%);
+}
+
+:root[data-theme="dark"] #player.is-expanded .player-artwork {
+    border-color: rgb(208 223 129 / 18%);
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 8%),
+        0 24px 48px -26px rgb(0 0 0 / 72%);
+}
+
+#player.is-expanded .player-extras,
+#player.is-expanded .player-browser-back:not([hidden]),
+#player.is-expanded .lyrics-back {
+    background: var(--lg-control);
+    border: 1px solid var(--lg-border);
+    box-shadow: var(--lg-shadow-control);
+    backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+}
+
+#player.is-expanded .play-button {
+    box-shadow: var(--lg-shadow-lens);
+}
+
+/* Pointer-reactive specular sheen (updated passively by js/liquid-glass.js). */
+[data-lg-surface] {
+    position: relative;
+}
+
+[data-lg-surface]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        220px circle at var(--lg-x, 50%) var(--lg-y, 20%),
+        var(--lg-sheen),
+        transparent 68%
+    );
+    transition: opacity 220ms var(--lg-ease);
+    z-index: 0;
+}
+
+[data-lg-surface][data-lg-lit="true"]::before {
+    opacity: 1;
+}
+
+:is(.player:not(.is-expanded), #home-view .now-feature)[data-lg-surface]::before {
+    background: radial-gradient(
+        280px circle at var(--lg-x, 50%) var(--lg-y, 15%),
+        var(--lg-sheen-dock),
+        transparent 70%
+    );
+}
+
+/* Keep direct children above the decorative sheen layer where applicable. */
+.queue-rail > *,
+.player:not(.is-expanded) > *,
+#home-view .now-feature > *,
+.search-form > *,
+.atlas-territory > :not(.atlas-record, .atlas-bars) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile frosted navigation rail. */
+@media (max-width: 699px) {
+    .mobile-nav-rail,
+    body.home-scrolled .mobile-nav-rail {
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--lg-surface);
+        border: 1px solid var(--lg-border);
+        box-shadow: var(--lg-shadow-control);
+        backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+        -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+    }
+}
+
+/* Graceful fallback for browsers without backdrop-filter support. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :is(
+        .queue-rail,
+        #home-discovery-shelves > .music-section,
+        .atlas-catalog-regions > .music-section,
+        .account,
+        .settings-group,
+        .telegram-group,
+        .partner-context,
+        .search-form,
+        .chat-composer,
+        .chat-bubble,
+        .voice-mini,
+        .conversation-panel,
+        .choice-screen,
+        #action-dialog,
+        .track-actions-menu
+    ) {
+        background-color: var(--surface);
+    }
+
+    .player:not(.is-expanded),
+    #home-view .now-feature {
+        background: var(--atlas-dock);
+    }
+}
+
+/* Accessibility: honor reduced motion, reduced transparency, and forced colors. */
+@media (prefers-reduced-motion: reduce) {
+    :is(.button, .icon-button, .play-button, .atlas-territory, .primary-nav button, .topbar-actions .avatar) {
+        transition: none;
+    }
+
+    :where(body.using-mouse) :is(.button, .icon-button, .play-button, .atlas-territory):hover:enabled,
+    :is(.button, .icon-button, .play-button, .atlas-territory):active:enabled {
+        transform: none;
+    }
+
+    [data-lg-surface]::before {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    body::before {
+        display: none;
+    }
+
+    :is(
+        .queue-rail,
+        #home-discovery-shelves > .music-section,
+        .atlas-catalog-regions > .music-section,
+        .account,
+        .settings-group,
+        .telegram-group,
+        .partner-context,
+        .search-form,
+        .chat-composer,
+        .chat-bubble,
+        .voice-mini,
+        .conversation-panel,
+        .choice-screen,
+        #action-dialog,
+        .track-actions-menu,
+        .room-presence,
+        .mobile-nav-rail
+    ) {
+        background: var(--surface);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .player:not(.is-expanded),
+    #home-view .now-feature {
+        background: var(--atlas-dock);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+@media (forced-colors: active) {
+    body::before,
+    [data-lg-surface]::before {
+        display: none;
+    }
+
+    :is(.queue-rail, .player:not(.is-expanded), #home-view .now-feature, .room-presence, .search-form, .conversation-panel, .choice-screen, #action-dialog) {
+        background: Canvas;
+        border: 1px solid ButtonBorder;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
